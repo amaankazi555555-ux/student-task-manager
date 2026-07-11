@@ -1,0 +1,334 @@
+/* ============================================
+   iOS Minimal Theme — overrides Bootstrap 5
+   Colors: iOS Blue #007AFF, bg #F2F2F7,
+   text #1C1C1E, secondary #8E8E93, red #FF3B30
+   ============================================ */
+
+:root {
+  --ios-blue: #007aff;
+  --ios-blue-dark: #0066d6;
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-text: #1c1c1e;
+  --ios-secondary: #8e8e93;
+  --ios-separator: rgba(60, 60, 67, 0.12);
+  --ios-red: #ff3b30;
+  --ios-radius: 16px;
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  background-color: var(--ios-bg) !important;
+  color: var(--ios-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ios-text);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+
+.container.mt-4 {
+  max-width: 1100px;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Navbar (frosted glass) ---------- */
+.navbar.ios-navbar {
+  background: rgba(255, 255, 255, 0.8) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ios-separator);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.ios-navbar .navbar-brand {
+  color: var(--ios-text) !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.ios-navbar .nav-link {
+  color: var(--ios-secondary) !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem !important;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ios-navbar .nav-link:hover {
+  color: var(--ios-blue) !important;
+  background-color: rgba(0, 122, 255, 0.08);
+}
+
+.ios-navbar .nav-link.text-warning {
+  color: var(--ios-red) !important;
+}
+
+.ios-navbar .nav-link.text-warning:hover {
+  background-color: rgba(255, 59, 48, 0.08);
+}
+
+.ios-navbar .navbar-nav {
+  flex-wrap: wrap;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: none !important;
+  border-radius: var(--ios-radius) !important;
+  background-color: var(--ios-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.card-body {
+  padding: 1.25rem 1.4rem;
+}
+
+/* Neutralize Bootstrap color cards into clean white iOS cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-warning,
+.card.bg-danger,
+.card.bg-info,
+.card.bg-dark {
+  background-color: var(--ios-card) !important;
+  color: var(--ios-text) !important;
+}
+
+.card.text-white {
+  color: var(--ios-text) !important;
+}
+
+.card.bg-primary h2 { color: var(--ios-blue); }
+.card.bg-success h2 { color: #34c759; }
+.card.bg-warning h2 { color: #ff9500; }
+.card.bg-danger h2 { color: var(--ios-red); }
+
+.card h5 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ios-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/* ---------- Buttons (pill style) ---------- */
+.btn {
+  border-radius: 980px !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: none !important;
+  padding: 0.45rem 1.1rem;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--ios-blue) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--ios-blue-dark) !important;
+}
+
+.btn-success { background-color: #34c759 !important; }
+.btn-danger { background-color: var(--ios-red) !important; }
+
+.btn-warning {
+  background-color: rgba(0, 122, 255, 0.1) !important;
+  color: var(--ios-blue) !important;
+}
+
+.btn-warning:hover {
+  background-color: rgba(0, 122, 255, 0.18) !important;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.btn-secondary {
+  background-color: rgba(120, 120, 128, 0.16) !important;
+  color: var(--ios-text) !important;
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ios-secondary);
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px !important;
+  border: 1px solid var(--ios-separator) !important;
+  background-color: var(--ios-card);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ios-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15) !important;
+}
+
+/* ---------- Tables (inset grouped list) ---------- */
+.table {
+  background-color: var(--ios-card);
+  border-radius: var(--ios-radius);
+  overflow: hidden;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  font-size: 0.9rem;
+}
+
+.table.table-bordered,
+.table.table-bordered td,
+.table.table-bordered th {
+  border: none !important;
+}
+
+.table thead th,
+.table thead.table-dark th {
+  background-color: var(--ios-card) !important;
+  color: var(--ios-secondary) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--ios-separator) !important;
+}
+
+.table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ios-separator) !important;
+  background-color: var(--ios-card);
+  color: var(--ios-text);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td {
+  background-color: var(--ios-card) !important;
+  box-shadow: none !important;
+  --bs-table-accent-bg: transparent;
+}
+
+.table tbody tr:hover td {
+  background-color: rgba(0, 122, 255, 0.04);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem;
+}
+
+.alert-danger {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: var(--ios-red);
+}
+
+.alert-success {
+  background-color: rgba(52, 199, 89, 0.12);
+  color: #248a3d;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  border-radius: 980px;
+  font-weight: 600;
+  padding: 0.35em 0.8em;
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- DataTables controls ---------- */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  border: 1px solid var(--ios-separator) !important;
+  border-radius: 10px !important;
+  padding: 0.35rem 0.7rem !important;
+  background-color: var(--ios-card);
+  outline: none;
+  margin-bottom: 0.75rem;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: var(--ios-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  color: var(--ios-secondary) !important;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+  margin-top: 0.75rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--ios-blue) !important;
+  font-size: 0.85rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: var(--ios-blue) !important;
+  color: #fff !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: rgba(0, 122, 255, 0.1) !important;
+  color: var(--ios-blue) !important;
+}
+
+table.dataTable {
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
